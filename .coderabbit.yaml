@@ -1,0 +1,35 @@
+# The replay's "documents" configuration: the default configuration (default.yaml, whose four shared changes this
+# file repeats), plus the repository's contributor documents as review guidelines. They are the documents pinned
+# for the benchmark (policies/<id>-raw/, the ones the documents condition shows), copied into the snapshot under
+# replay-docs/, with the leading dots taken off every part of their paths (.github/ becomes github/), since
+# globs often skip hidden folders and the first replay, under .coderabbit/docs/, showed no sign of loading them. CHECK each key against CodeRabbit's configuration reference before the first run, and whether
+# filePatterns adds to CodeRabbit's default guideline files (AGENTS.md, CLAUDE.md, ...) or replaces them.
+reviews:
+  suggested_reviewers: false
+  auto_review:
+    enabled: true
+    base_branches:
+      - "replay/.*"
+knowledge_base:
+  web_search:
+    enabled: false
+  learnings:
+    scope: local
+  issues:
+    scope: local
+  pull_requests:
+    scope: local
+  code_guidelines:
+    enabled: true
+    # The object form, so the documents govern the whole change: a plain string scopes each document to the files
+    # in its own folder, which here would be replay-docs/ alone.
+    filePatterns:
+      - files: "replay-docs/a/CONTRIBUTING.md"
+        applyTo: "**"
+      - files: "replay-docs/b/**/*.md"
+        applyTo: "**"
+      - files: "replay-docs/c/CODING.md"
+        applyTo: "app/**"
+      - "REPLAY_RULES.md"
+      - files: "replay-docs/e/**"
+        applyTo: "**"
